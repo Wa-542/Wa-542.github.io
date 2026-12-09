@@ -80,9 +80,9 @@ body.preview .slot:not(.has){opacity:0;pointer-events:none}
 .fig{position:absolute;left:50%;bottom:0;height:100%;aspect-ratio:400/560;transform:translateX(-50%);z-index:2;transition:filter .6s}
 .fig svg,.fig .ph{display:block;height:100%;width:100%}
 .ph{display:none;object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%)}
-.stage.photo .fig{aspect-ratio:auto;width:auto}
+.stage.photo .fig{aspect-ratio:auto;width:auto;max-width:min(42vw,420px);height:100%}
 .stage.photo .fig svg{display:none}
-.stage.photo .fig .ph{display:block;width:auto}
+.stage.photo .fig .ph{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:bottom}
 .hero.void .fig{filter:drop-shadow(0 0 26px rgba(61,99,255,.55))}
 .hot{position:absolute;left:27%;top:35%;width:46%;height:15%;border:0;background:transparent;border-radius:30px;z-index:4}
 .stage.photo .hot{left:30%;top:19%;width:50%;height:14%;border-radius:40px}
@@ -214,6 +214,8 @@ body.preview .note{display:none}
 .totop:hover{background:var(--fg);color:var(--bg)}
 
 /* ---------- edit bar + trail ---------- */
+/* ซ่อนแถบเครื่องมือด้านล่างตามที่ต้องการ โดยคง element ไว้เพื่อไม่ให้ JavaScript เดิม error */
+#bar{display:none!important}
 .bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:6px;padding:6px;border-radius:99px;background:rgba(14,14,22,.92);color:#fff;border:1px solid rgba(255,255,255,.16);max-width:calc(100vw - 24px);backdrop-filter:blur(8px)}
 .bar span.t{font-size:.72rem;padding:0 10px 0 12px;opacity:.7;white-space:nowrap}
 .bar button,.bar label{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:7px 13px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -265,6 +267,8 @@ body.preview .note{display:none}
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-in">
+    <div class="intro"><span class="lines" data-f="ph_intro"></span></div>
+    <span class="vert" data-f="ph_vert"></span>
     <div class="stage" id="stage">
       <div class="fig">
         <svg viewBox="0 0 400 560" role="img" aria-label="Illustrated portrait placeholder">
@@ -303,7 +307,7 @@ body.preview .note{display:none}
 
 <!-- ABOUT -->
 <section class="sec dark" id="about"><div class="wrap">
-  <h2 class="about-h"><span data-i="ab1"></span> <span class="mir empty" data-mirror="name"></span><span data-i="ab2"></span> <span data-f="ph_ado"></span></h2>
+  <h2 class="about-h">ฉันคือผู้สร้างเว็บไซต์ แอปพลิเคชัน และสื่อดิจิทัล</h2>
   <div class="about-grid">
     <div>
       <div data-f="ph_about" class="lines"></div>
@@ -370,12 +374,19 @@ body.preview .note{display:none}
   <div class="ft-name empty" id="ftName" aria-hidden="true"></div>
 </div></section>
 </main>
-   
+
+<div class="bar" id="bar">
+  <span class="t" data-i="tb_hint"></span>
+  <label><input type="file" accept="image/*" id="heroFile"><span data-i="tb_photo"></span></label>
+  <button type="button" id="pv" data-i="tb_prev"></button>
+  <button type="button" id="clr" data-i="tb_clear"></button>
+</div>
+
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const T={
 th:{n_home:'หน้าแรก',n_about:'เกี่ยวกับ',n_skills:'ทักษะ',n_projects:'ผลงาน',n_gallery:'แกลเลอรี',n_exp:'ประสบการณ์',contact:'ติดต่อ',hint_eye:'ลองชี้เมาส์ที่ตา',
-ab1:'ดิฉัน ',ab2:'',b_view:'ดูผลงาน',f_role:'บทบาท',f_loc:'ที่อยู่',f_stat:'สถานะ',f_focus:'โฟกัส',
+ab1:'ฉันคือ',ab2:' ผู้สร้าง',b_view:'ดูผลงาน',f_role:'บทบาท',f_loc:'ที่อยู่',f_stat:'สถานะ',f_focus:'โฟกัส',
 sk1:'ทักษะ &',sk2:'เครื่องมือ',pr1:'ผลงาน',pr2:'ล่าสุด',ga1:'แกลเลอรี',ga2:'ผลงาน',ex1:'เส้นทาง',ex2:'การทำงาน',ct1:'มีโปรเจกต์ในใจไหม?',ct2:'คุยกันได้เลย',
 totop:'กลับขึ้นบน',c_menu:'เมนู',c_soc:'โซเชียล',c_con:'ข้อมูลติดต่อ',addimg:'+ ใส่ภาพ',sk_note:'คลิกกรอบไอคอนเพื่อใส่โลโก้ของแต่ละเครื่องมือ',copy:'Copy',copied:'แล้ว',
 tb_hint:'คลิกที่ข้อความเพื่อแก้ไข',tb_photo:'ใส่รูปของคุณ',tb_prev:'พรีวิว',tb_edit:'กลับไปแก้ไข',tb_clear:'ล้างทั้งหมด',tb_sure:'กดอีกครั้งเพื่อล้าง',
@@ -538,8 +549,10 @@ const HERO_DEFAULT='data:image/webp;base64,UklGRmhoAABXRUJQVlA4WAoAAAAQAAAAxwEAL
 function seed(){
   const set=(el,v)=>{if(el&&v&&!S.fills[el.dataset.k])S.fills[el.dataset.k]=v};
   set($('#nameFill'),'สิริสกุล');
-  set($('#about .lines'),'นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ สนใจการพัฒนาเว็บไซต์ การออกแบบแอปพลิเคชัน และการสร้างสื่อดิจิทัล มีความคิดสร้างสรรค์ รับผิดชอบ ทำงานร่วมกับผู้อื่นได้ และพร้อมเรียนรู้สิ่งใหม่ ๆ');  set($('.vert'),'คิดสร้างสรรค์ พร้อมเรียนรู้');
-  set($('#about .lines'),'นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ มีความสนใจด้านการพัฒนาเว็บไซต์ การออกแบบแอปพลิเคชัน การสร้างสื่อดิจิทัล และการพัฒนาเกม\nมีความคิดสร้างสรรค์ รับผิดชอบ ทำงานร่วมกับผู้อื่นได้ และพร้อมเรียนรู้ประสบการณ์ใหม่ ๆ');
+  set($('.intro .fill'),'นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ สนใจงานเว็บไซต์ ออกแบบแอป และสื่อดิจิทัล');
+  set($('.vert'),'คิดสร้างสรรค์ พร้อมเรียนรู้');
+  set($('#about [data-f=ph_ado]'),'เว็บไซต์ แอปพลิเคชัน และสื่อดิจิทัล');
+  set($('#about .lines'),'นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ สนใจการพัฒนาเว็บไซต์ การออกแบบแอปพลิเคชัน และการสร้างสื่อดิจิทัล มีความคิดสร้างสรรค์ รับผิดชอบ ทำงานร่วมกับผู้อื่นได้ และพร้อมเรียนรู้สิ่งใหม่ ๆ');
   const fa=$$('#about .facts .fill');
   ['นักศึกษาเทคโนโลยีสารสนเทศ','จังหวัดอุดรธานี','กำลังศึกษา พ.ศ. 2567 – ปัจจุบัน','เว็บ · แอป · สื่อดิจิทัล'].forEach((v,i)=>set(fa[i],v));
   const sub=$$('.sub .fill');
@@ -562,6 +575,10 @@ function seed(){
 }
 if(!S.seeded){seed();S.seeded=true;save()}
 
+// อัปเดตข้อความที่เคยบันทึกไว้ในเบราว์เซอร์ให้ตรงกับเวอร์ชันนี้ด้วย
+if($('.intro .fill')){const intro=$('.intro .fill');S.fills[intro.dataset.k]='นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ สนใจงานเว็บไซต์ ออกแบบแอป และสื่อดิจิทัล';}
+if($('#about .lines.fill')){const about=$('#about .lines.fill');S.fills[about.dataset.k]='นักศึกษาสาขาวิชาเทคโนโลยีสารสนเทศ สนใจการพัฒนาเว็บไซต์ การออกแบบแอปพลิเคชัน และการสร้างสื่อดิจิทัล มีความคิดสร้างสรรค์ รับผิดชอบ ทำงานร่วมกับผู้อื่นได้ และพร้อมเรียนรู้สิ่งใหม่ ๆ';}
+delete S.imgs.hero;save();
 restore();applyLang();
 requestAnimationFrame(()=>{tilt();const g=$('#gal');g.scrollLeft=0});
 </script>
