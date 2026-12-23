@@ -216,8 +216,7 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 .role{font-weight:500;color:var(--glow)}
 .photo{position:relative}
 .photo::before{content:"";position:absolute;left:50%;bottom:-12%;width:min(100%,520px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(124,156,255,.35);background:radial-gradient(circle,rgba(124,156,255,.2),transparent 68%)}
-.photo img{position:relative;filter:grayscale(1) contrast(1.05);transition:filter .7s;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);animation:up 1.1s cubic-bezier(.2,.7,0,1) 1.2s both}
-.photo:hover img{filter:none}
+.photo img{position:relative;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);animation:up 1.1s cubic-bezier(.2,.7,0,1) 1.2s both}
 @keyframes up{from{opacity:0;transform:translateY(34px)}}
 /* แถบทักษะวิ่ง */
 .marquee{position:relative;z-index:3;overflow:hidden;border-top:1px solid var(--line);padding:16px 0;white-space:nowrap;background:var(--paper)}
@@ -240,9 +239,9 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 .sk .sk-m{background:none;color:var(--mute);padding:0}
 .slot{border-width:1px}
 .gi .slot{border-radius:10px}
-.slot img{transition:transform .6s,filter .6s;filter:grayscale(1)}
-.sk .slot img{filter:none}
-.pj:hover .slot img,.gi:hover .slot img{filter:none;transform:scale(1.04)}
+.slot img{transition:transform .6s}
+.pj:hover .slot img,.gi:hover .slot img{transform:scale(1.04)}
+#certGrid .slot img{object-fit:contain}
 /* ติดต่อ */
 .ct-h{font-size:clamp(2.6rem,8vw,6.4rem);max-width:14ch}
 .mail .box{background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -351,7 +350,7 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 
 // true  = เว็บแสดงกรอบ "เติม: ..." ตรงช่องที่ยังว่าง (ไว้ดูตอนทำ)
 // false = ซ่อนช่องว่างทั้งหมด  ← เปลี่ยนเป็น false ก่อนส่งงาน/ส่งให้คนอื่นดู
-const SHOW_PLACEHOLDERS = true;
+const SHOW_PLACEHOLDERS = false;
 
 // แสงตามเมาส์: สี (R,G,B) และขนาด
 const LIGHT = { color:'124,156,255', size:480 };
@@ -359,7 +358,7 @@ const LIGHT = { color:'124,156,255', size:480 };
 const DATA = {
   /* ---------- หน้าแรก ---------- */
   name:   { th:'สิริสกุล', en:'Sirisakul' },                 //เติมชื่อ
-  fullName:{ th:'สิริสกุล คงคะรัศมี', en:'Kongkarutsamee' },   // ชื่อ-นามสกุลเต็ม
+  fullName:{ th:'สิริสกุล คงคะรัศมี', en:'Sirisakul Kongkarutsamee' },   // ชื่อ-นามสกุลเต็ม
   role:   { th:'นักศึกษา IT', en:'IT Student' },
   motto:  { th:'คิดสร้างสรรค์ พร้อมเรียนรู้', en:'Creative and ready to learn' },
   photo:  'profile.webp',                            
@@ -370,6 +369,7 @@ const DATA = {
            en:'Information Technology student interested in web development, app design and digital media. Creative, responsible, a team player and eager to learn.' },
   goal:  { th:'ต้องการเข้ารับการฝึกงานในสายงานเทคโนโลยีสารสนเทศ เพื่อนำความรู้และทักษะด้านการพัฒนาเว็บไซต์ การออกแบบกราฟิก และเทคโนโลยีดิจิทัลมาประยุกต์ใช้กับการทำงานจริง พร้อมเรียนรู้ประสบการณ์ใหม่ ๆ พัฒนาศักยภาพของตนเอง และเพิ่มพูนความสามารถในการทำงานร่วมกับผู้อื่น', 
            en:'A motivated Information Technology student seeking an internship opportunity to gain practical experience, enhance technical skills, and apply my knowledge in a professional working environment. I am eager to learn new technologies, develop problem-solving skills, and contribute to the team while gaining valuable experience in the IT field.' },
+  university: { th:'มหาวิทยาลัยราชภัฏอุดรธานี (สามพร้าว) — สาขาวิชาเทคโนโลยีสารสนเทศ', en:'Udon Thani Rajabhat University (Sam Phrao Campus) — Information Technology' },
   location: { th:'จังหวัดอุดรธานี', en:'Udon Thani, Thailand' },
   focus:    { th:'เว็บ · แอป · สื่อดิจิทัล', en:'Web · App · Digital media' },
   softSkills: {
@@ -410,13 +410,13 @@ const DATA = {
       myRole:{th:'',en:''}, demo:'https://hosting.udru.ac.th/~it67040233103/AVERA/' },      
      
     { image:'images/Lamum1.png',                                      
-      tags:{th:'เว็ปไซต์, Figma',en:'Website, Figma'},
+      tags:{th:'แอปพลิเคชัน, Figma',en:'Mobile App, Figma'},
       title:{th:'แอปพลิเคชันร้านดอกไม้',en:'Flower Shop Mobile Application'},
       desc:{th:'ออกแบบ UI/UX ด้วย Figma',en:'UI/UX Design with Figma'},
       myRole:{th:'',en:''}, demo:'https://www.figma.com/proto/VeTqRSvR7opI6UdGLyy3V7/Untitled?node-id=2-8&t=yStZ8vIIhb8hNLcL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A8'}, 
      
     {
-        image:'images/Roblox.png.jpg',
+        image:'images/Roblox.png',
         tags:{th:'Game Development · 3D Design',en:'Game Development · 3D Design'},
         title:{th:'ออกแบบฉากเกม 3D ด้วย Roblox Studio',en:'3D Game Environment Design'},
         desc:{
@@ -447,15 +447,16 @@ const DATA = {
       detail:{th:'กิจกรรมเชื่อมสัมพันธ์ระหว่างรุ่นพี่และรุ่นน้อง',en:'Activities to bond between seniors and juniors'},
       year:'2567' },
     { image:'images/LINE_ALBUM_งาน_261224_2.jpg', title:{th:'จิตอาสา',en:'volunteer'}, detail:{th:'ให้ความรู้เกี่ยวกับยาเสพติดให้กับน้องๆ',en:'Teach the younger kids about drugs'}, year:'2569' },  
-    { image:'images/BEABQDB.pdf', title:{th:'ใบรับรองการเรียนรู้ Canva Visual Suite',en:'Canva Visual Suite Certificate'}, detail:{th:'ผ่านการอบรมหลักสูตรมารู้จักกับ Canva Visual Suite จาก Canva Design School ร่วมกับ SkillLane เมื่อวันที่ 23 ธันวาคม 2026',en:'Successfully completed the Introduction to Canva Visual Suite course by Canva Design School in collaboration with SkillLane on December 23, 2026.'}, year:'2569' },  
+    { image:'images/BEABQDB.png', title:{th:'ใบรับรองการเรียนรู้ Canva Visual Suite',en:'Canva Visual Suite Certificate'}, detail:{th:'ผ่านการอบรมหลักสูตรมารู้จักกับ Canva Visual Suite จาก Canva Design School ร่วมกับ SkillLane เมื่อวันที่ 23 ธันวาคม 2026',en:'Successfully completed the Introduction to Canva Visual Suite course by Canva Design School in collaboration with SkillLane on December 23, 2026.'}, year:'2569' },  
   ],
 
   /* ---------- ติดต่อ ---------- */
   email:     'sirisakul.kongka@gmail.com',
   phone:     '093-023-7230',             
   github:    'https://github.com/Wa-542',
-  linkedin:  'https://line.me/ti/p/ne9f188E4j',                                     
-  instagram: '-',                                     
+  line:      'https://line.me/ti/p/ne9f188E4j',
+  linkedin:  '',                                     
+  instagram: '',                                     
   facebook:  'https://www.facebook.com/share/1AGU8n5mvi/',                                     
   tiktok:    'https://www.tiktok.com/@noxsingularis?_r=1&_t=ZS-9CTh97RjsKk',                                     
 };
@@ -529,7 +530,7 @@ function render(){
     <span class="pj-g">${txt(c.year,'ปี พ.ศ.')}</span><span class="pj-t">${txt(c.title,'ชื่อใบรับรอง/กิจกรรม')}</span><span class="pj-d">${txt(c.detail,'รายละเอียด')}</span></div></article>`).join('');
 
   $('#mail').textContent=D.email;$('#mailBox').hidden=!D.email;
-  $('#social').innerHTML=[['GitHub','github'],['LinkedIn','linkedin'],['Instagram','instagram'],['Facebook','facebook'],['TikTok','tiktok']]
+  $('#social').innerHTML=[['GitHub','github'],['LINE','line'],['LinkedIn','linkedin'],['Instagram','instagram'],['Facebook','facebook'],['TikTok','tiktok']]
     .filter(([,k])=>D[k]||SHOW_PLACEHOLDERS).map(([n,k])=>`<li><b>${n}</b><span>${link(D[k],t.open)||todo('ลิงก์ '+n)}</span></li>`).join('');
   $('#conList').innerHTML=[['f_phone',D.phone,'เบอร์โทร'],['f_loc',D.location,'ที่อยู่']]
     .filter(([,v])=>val(v)||SHOW_PLACEHOLDERS).map(([k,v,w])=>`<li><b>${t[k]}</b><span>${txt(v,w)}</span></li>`).join('');
