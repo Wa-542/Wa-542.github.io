@@ -491,7 +491,7 @@ function render(){
   $('#resume').innerHTML=D.resume?`<a class="btn" href="${esc(D.resume)}" download>${t.b_resume}</a>`:todo('ไฟล์เรซูเม่ PDF');
   $('#aboutText').innerHTML=txt(D.about,'แนะนำตัว');
 
-  $('#facts').innerHTML=[['f_full',D.fullName,'ชื่อ-นามสกุล'],['f_goal',D.goal,'เป้าหมาย/ตำแหน่งที่สนใจ'],['f_uni',D.university,'มหาวิทยาลัย'],['f_high',D.highSchool,'โรงเรียน'],['f_gpa',D.gpa,'เกรดเฉลี่ย'],['f_loc',D.location,'ที่อยู่'],['f_stat',D.status,'สถานะ'],['f_focus',D.focus,'ความสนใจ'],['f_lang',D.languages,'ภาษาที่ใช้ได้'],['f_soft',D.softSkills,'จุดเด่น/ทักษะการทำงาน']]
+  $('#facts').innerHTML=[['f_full',D.fullName,'ชื่อ-นามสกุล'],['f_goal',D.goal,'เป้าหมาย/ตำแหน่งที่สนใจ'],['f_uni',D.university,'มหาวิทยาลัย'],['f_loc',D.location,'ที่อยู่'],['f_focus',D.focus,'ความสนใจ'],['f_soft',D.softSkills,'จุดเด่น/ทักษะการทำงาน']]
     .filter(([,v])=>val(v)||SHOW_PLACEHOLDERS).map(([k,v,w])=>`<div><dt>${t[k]}</dt><dd>${txt(v,w)}</dd></div>`).join('');
 
   $('#skillsGrid').innerHTML=D.skills.map((s,i)=>{const [h,d]=ICONS[i%ICONS.length];
@@ -512,7 +512,7 @@ function render(){
   $('#mail').textContent=D.email;$('#mailBox').hidden=!D.email;
   $('#social').innerHTML=[['GitHub','github'],['LinkedIn','linkedin'],['Instagram','instagram'],['Facebook','facebook'],['TikTok','tiktok']]
     .filter(([,k])=>D[k]||SHOW_PLACEHOLDERS).map(([n,k])=>`<li><b>${n}</b><span>${link(D[k],t.open)||todo('ลิงก์ '+n)}</span></li>`).join('');
-  $('#conList').innerHTML=[['f_phone',D.phone,'เบอร์โทร'],['f_loc',D.location,'ที่อยู่'],['f_stat',D.status,'สถานะ']]
+  $('#conList').innerHTML=[['f_phone',D.phone,'เบอร์โทร'],['f_loc',D.location,'ที่อยู่']]
     .filter(([,v])=>val(v)||SHOW_PLACEHOLDERS).map(([k,v,w])=>`<li><b>${t[k]}</b><span>${txt(v,w)}</span></li>`).join('');
   $('#ftName').textContent=name;
   tilt();
