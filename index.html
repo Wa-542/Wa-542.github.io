@@ -497,9 +497,9 @@ function render(){
   $('#skillsGrid').innerHTML=D.skills.map((s,i)=>{const [h,d]=ICONS[i%ICONS.length];
     return `<article class="sk" style="--h:${h}"><div class="slot${s.icon?' has':''}">${s.icon?`<img src="${esc(s.icon)}" alt="">`:`<span class="slot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`}</div><span class="sk-n">${txt(s.name,'ชื่อทักษะ')}</span><span class="sk-m">${txt(s.level,'ระดับ')}</span></article>`}).join('');
 
-    $('#projGrid').innerHTML=D.projects.filter(used).map(p=>`<article class="pj">${slot(p.image,'รูปผลงาน (แนวนอน 16:10)',val(p.title))}<div class="meta">
+     $('#projGrid').innerHTML=D.projects.filter(used).map(p=>`<article class="pj">${slot(p.image,'รูปผลงาน (แนวนอน 16:10)',val(p.title))}<div class="meta">
     <span class="pj-g">${txt(p.tags,'ประเภทงาน')}</span><span class="pj-t">${txt(p.title,'ชื่อผลงาน')}</span><span class="pj-d">${txt(p.desc,'อธิบายผลงาน')}</span>
-    ${val(p.myRole)?`<span class="my"><b>${t.my}:</b> ${esc(val(p.myRole))}</span>`:`<span>${todo('หน้าที่ของคุณในงานนี้')}</span>`}
+    ${val(p.myRole)?`<span class="my"><b>${t.my}:</b> ${esc(val(p.myRole))}</span>`:''}
     <span class="links">${link(p.demo,t.demo)||todo('ลิงก์ดูผลงาน')}${link(p.code,t.code)}</span></div></article>`).join('');
 
   const gs=D.gallery.filter(used);
