@@ -391,11 +391,11 @@ const DATA = {
   /* ---------- ผลงาน ----------
      image: รูปผลงาน | myRole: หน้าที่ของเรา | demo: ลิงก์เว็บ/Figma/เกม | code: ลิงก์ GitHub */
   projects: [
-    { image:'',                                      // เติม: รูปหน้าเว็บวัฒนธรรมไทย
+    { image:'images/Hae%20Nang%20Maew.png',  // รูปหน้าเว็บวัฒนธรรมไทย
       tags:{th:'เว็บไซต์, วัฒนธรรมไทย',en:'Website, Thai culture'},
       title:{th:'ประเพณีแห่นางแมว',en:'Hae Nang Maew'},
       desc:{th:'นำเสนอข้อมูลและเผยแพร่ความรู้เกี่ยวกับวัฒนธรรมไทย',en:'Sharing knowledge about Thai culture'},
-      myRole:{th:'',en:''}, demo:'https://wa-542.github.io/hae-nang-maew-web/index.html', code:'https://wa-542.github.io/hae-nang-maew-web/index.html' },      // เติม: หน้าที่ / ลิงก์เว็บ / ลิงก์โค้ด
+      myRole:{th:'',en:''}, demo:'https://wa-542.github.io/hae-nang-maew-web/index.html'}, 
     { image:'',                                      // เติม: รูปหน้าจอ Figma
       tags:{th:'แอปพลิเคชัน, Figma',en:'App, Figma'},
       title:{th:'การออกแบบแอปร้านค้า (Shop App Design)',en:'Shop App Design'},
@@ -497,10 +497,10 @@ function render(){
   $('#skillsGrid').innerHTML=D.skills.map((s,i)=>{const [h,d]=ICONS[i%ICONS.length];
     return `<article class="sk" style="--h:${h}"><div class="slot${s.icon?' has':''}">${s.icon?`<img src="${esc(s.icon)}" alt="">`:`<span class="slot-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`}</div><span class="sk-n">${txt(s.name,'ชื่อทักษะ')}</span><span class="sk-m">${txt(s.level,'ระดับ')}</span></article>`}).join('');
 
-  $('#projGrid').innerHTML=D.projects.filter(used).map(p=>`<article class="pj">${slot(p.image,'รูปผลงาน (แนวนอน 16:10)',val(p.title))}<div class="meta">
+    $('#projGrid').innerHTML=D.projects.filter(used).map(p=>`<article class="pj">${slot(p.image,'รูปผลงาน (แนวนอน 16:10)',val(p.title))}<div class="meta">
     <span class="pj-g">${txt(p.tags,'ประเภทงาน')}</span><span class="pj-t">${txt(p.title,'ชื่อผลงาน')}</span><span class="pj-d">${txt(p.desc,'อธิบายผลงาน')}</span>
     ${val(p.myRole)?`<span class="my"><b>${t.my}:</b> ${esc(val(p.myRole))}</span>`:`<span>${todo('หน้าที่ของคุณในงานนี้')}</span>`}
-    <span class="links">${link(p.demo,t.demo)||todo('ลิงก์ดูผลงาน')}${link(p.code,t.code)||todo('ลิงก์โค้ด')}</span></div></article>`).join('');
+    <span class="links">${link(p.demo,t.demo)||todo('ลิงก์ดูผลงาน')}${link(p.code,t.code)}</span></div></article>`).join('');
 
   const gs=D.gallery.filter(used);
   $('#gallery').hidden=!gs.length;$$('a[href="#gallery"]').forEach(a=>a.hidden=!gs.length);
