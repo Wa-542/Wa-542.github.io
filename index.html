@@ -372,7 +372,9 @@ const DATA = {
            en:'A motivated Information Technology student seeking an internship opportunity to gain practical experience, enhance technical skills, and apply my knowledge in a professional working environment. I am eager to learn new technologies, develop problem-solving skills, and contribute to the team while gaining valuable experience in the IT field.' },
   location: { th:'จังหวัดอุดรธานี', en:'Udon Thani, Thailand' },
   focus:    { th:'เว็บ · แอป · สื่อดิจิทัล', en:'Web · App · Digital media' },
-  softSkills: { th:'ความคิคสร้างสรรค์,เรียนรุ้ด้วยตัวเอง,การมุ่งเน้นเป้าหมาย,ความพร้อมในการเรียนรู้', en:'Creative Thinking, Self-learning,Goal-oriented, Willingness to Learn' },                      // เติม: เช่น สื่อสาร, ทำงานเป็นทีม, แก้ปัญหา
+  softSkills: {
+  th:'ความคิดสร้างสรรค์, การเรียนรู้ด้วยตนเอง, การทำงานเป็นทีม, การแก้ปัญหา, ความรับผิดชอบ',
+  en:'Creative Thinking, Self-learning, Teamwork, Problem-solving, Responsibility'},
 
   /* ---------- ทักษะ ----------  icon: เติมชื่อไฟล์โลโก้ (ว่าง = ใช้ไอคอนเดิม) */
   skills: [
@@ -381,9 +383,15 @@ const DATA = {
     { name:'Java',               level:{th:'เบื้องต้น',en:'Basic'},              icon:'' },
     { name:'MySQL / SQL Server', level:{th:'ฐานข้อมูล',en:'Database'},           icon:'' },
     { name:'Flutter / SQLite',   level:{th:'แอปพลิเคชัน',en:'Mobile app'},       icon:'' },
-    { name:'Figma',              level:{th:'ออกแบบ UI และกราฟิก',en:'UI & graphics'}, icon:'' },
+    { name:'Figma',              level:{th:'UI/UX Design',en:'UI/UX Design'},   icon:'' },
     { name:'Roblox Studio',      level:{th:'พัฒนาเกม',en:'Game dev'},            icon:'' },
     { name:{th:'ถ่ายภาพ / วิดีโอ',en:'Photo / Video'}, level:{th:'สื่อดิจิทัล',en:'Digital media'}, icon:'' },
+    { name:'Canva', level:{th:'Graphic Design',en:'Graphic Design'},             icon:'' },
+    { name:'JavaScript', level:{th:'Web Programming',en:'Web Programming'},      icon:'' },
+    { name:'Luau', level:{th:'Roblox Scripting',en:'Roblox Scripting'},          icon:'' },
+    { name:'Graphic Design', level:{th:'ออกแบบสื่อดิจิทัล',en:'Digital Design'},    icon:'' },
+    { name:'Video Editing', level:{th:'ตัดต่อวิดีโอ',en:'Video Editing'},             icon:'' },
+    { name:'3D Environment Design', level:{th:'ออกแบบฉากเกม',en:'Game Design'},    icon:'' },
   ],
 
   /* ---------- ผลงาน ----------*/
@@ -395,14 +403,15 @@ const DATA = {
       myRole:{th:'',en:''}, demo:'https://wa-542.github.io/hae-nang-maew-web/index.html'}, 
      
     { image:'images/AVERA.png',                                      
-      tags:{th:'เว็ปไซต์,PHP,FileZilla',en:'Website,PHP,FileZilla'},
-      title:{th:'ออกแบบร้านขายกระเป๋า AVERA BAG',en:'Design a bag shop AVERA BAG'},
-      desc:{th:'ออกแบบหน้า UX/UI สำหรับทำเว็ปไซต์ธุรกิจ',en:'Design a UX/UI page for a business website'},
+      tags:{th:'Web Development, PHP, MySQL',en:'Web Development, PHP, MySQL'},
+      title:{th:'เว็บไซต์ร้านขายกระเป๋า AVERA BAG',en:'AVERA BAG E-commerce Website'},
+      desc:{th:'พัฒนาเว็บไซต์ร้านขายกระเป๋า พร้อมระบบจัดการข้อมูลสินค้าและการใช้งานบนเว็บไซต์',
+            en:'Developed a bag shopping website with product management and web functionality.'},
       myRole:{th:'',en:''}, demo:'https://hosting.udru.ac.th/~it67040233103/AVERA/' },      
      
     { image:'images/Lamum1.png',                                      
       tags:{th:'เว็ปไซต์, Figma',en:'Website, Figma'},
-      title:{th:'ออกแบบแอปพลิเคชัน',en:'App Design'},
+      title:{th:'แอปพลิเคชันร้านดอกไม้',en:'Flower Shop Mobile Application'},
       desc:{th:'ออกแบบ UI/UX ด้วย Figma',en:'UI/UX Design with Figma'},
       myRole:{th:'',en:''}, demo:'https://www.figma.com/proto/VeTqRSvR7opI6UdGLyy3V7/Untitled?node-id=2-8&t=yStZ8vIIhb8hNLcL-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A8'}, 
      
@@ -425,7 +434,7 @@ const DATA = {
 
   /* ---------- แกลเลอรี ---------- (เพิ่มรูปได้โดยคัดลอก 1 บรรทัดมาวางต่อ) */
   gallery: [
-    { image:'images/Lamum.png', title:{th:'อกแบบแอปพลิเคชัน',en:'App Design'}, detail:{th:'ออกแบบ UI/UX ด้วย Figma',en:'UI/UX Design with Figma'} },   // เติม: รูป + ชื่อภาพ + รายละเอียด
+    { image:'images/Lamum.png', title:{th:'ออกแบบแอปพลิเคชัน',en:'App Design'}, detail:{th:'ออกแบบ UI/UX ด้วย Figma',en:'UI/UX Design with Figma'} },   // เติม: รูป + ชื่อภาพ + รายละเอียด
     { image:'images/phpMyAdmin.png', title:{th:'การจัดการฐานข้อมูล',en:'Database Management'}, detail:{th:'ออกแบบและจัดการฐานข้อมูลด้วย MySQL และ phpMyAdmin',en:'Database Design and Management using MySQL and phpMyAdmin'} },
     { image:'images/Roblox.png', title:{th:'Roblox Studio',en:'Roblox Studio'}, detail:{th:'โปรเจกต์สร้างและออกแบบสภาพแวดล้อมภายในเกม Roblox',en:'A project for creating and designing environments inside the game Roblox'} },
     { image:'images/Tik.jpg', title:{th:'ออกแบบโปสเตอร์โปรโมตช่องไลฟ์',en:'Live Streaming Promotional Poster'}, detail:{th:'ออกแบบโปสเตอร์ประชาสัมพันธ์ช่องไลฟ์เกมและร้องเพลง',en:'Design a poster to promote a gaming and singing live channel'} },
@@ -438,7 +447,7 @@ const DATA = {
       detail:{th:'กิจกรรมเชื่อมสัมพันธ์ระหว่างรุ่นพี่และรุ่นน้อง',en:'Activities to bond between seniors and juniors'},
       year:'2567' },
     { image:'images/LINE_ALBUM_งาน_261224_2.jpg', title:{th:'จิตอาสา',en:'volunteer'}, detail:{th:'ให้ความรู้เกี่ยวกับยาเสพติดให้กับน้องๆ',en:'Teach the younger kids about drugs'}, year:'2569' },  
-    { image:'images/BEABQDB_Sirisakul_Kongkarutsamee.pdf', title:{th:'ใบรับรองการเรียนรู้ Canva Visual Suite',en:'Canva Visual Suite Certificate'}, detail:{th:'ผ่านการอบรมหลักสูตรมารู้จักกับ Canva Visual Suite จาก Canva Design School ร่วมกับ SkillLane เมื่อวันที่ 23 ธันวาคม 2026',en:'Successfully completed the Introduction to Canva Visual Suite course by Canva Design School in collaboration with SkillLane on December 23, 2026.'}, year:'2569' },  
+    { image:'images/BEABQDB.pdf', title:{th:'ใบรับรองการเรียนรู้ Canva Visual Suite',en:'Canva Visual Suite Certificate'}, detail:{th:'ผ่านการอบรมหลักสูตรมารู้จักกับ Canva Visual Suite จาก Canva Design School ร่วมกับ SkillLane เมื่อวันที่ 23 ธันวาคม 2026',en:'Successfully completed the Introduction to Canva Visual Suite course by Canva Design School in collaboration with SkillLane on December 23, 2026.'}, year:'2569' },  
   ],
 
   /* ---------- ติดต่อ ---------- */
