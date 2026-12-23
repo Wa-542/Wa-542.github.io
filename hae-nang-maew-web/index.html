@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประเพณีแห่นางแมว | มรดกวัฒนธรรมขอฝนแห่งอีสาน</title>
+  <meta name="description" content="เว็บไซต์นำเสนอข้อมูลประวัติความเป็นมา พิธีกรรม ขั้นตอน อุปกรณ์สำคัญ บทเพลงเซิ้ง และแกลเลอรีรูปภาพประเพณีแห่นางแมว ประเพณีขอฝนพื้นบ้านของไทย" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle interactive rain canvas -->
+  <canvas id="rain-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation Header (เมนูนำทาง) -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="หน้าแรก ประเพณีแห่นางแมว">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+            <path d="M8 14v.5"/>
+            <path d="M16 14v.5"/>
+            <path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+          </svg>
+        </span>
+        <span>
+          แห่นางแมว
+          <span class="brand-sub">ประเพณีขอฝนอีสาน</span>
+        </span>
+      </a>
+
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active">หน้าแรก</a></li>
+          <li><a href="#history" class="nav-link">ประวัติ</a></li>
+          <li><a href="#ritual" class="nav-link">พิธีกรรม</a></li>
+          <li><a href="#items" class="nav-link">อุปกรณ์</a></li>
+          <li><a href="#gallery" class="nav-link">รูปภาพ</a></li>
+          <li><a href="#chant" class="nav-link">เพลงเซิ้ง</a></li>
+          <li><a href="#faq" class="nav-link">คำถาม</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="rain-toggle" id="rain-toggle" aria-pressed="false" title="เปิดหรือปิดบรรยากาศสายฝน">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+            <path d="M8 19v2"/><path d="M12 17v4"/><path d="M16 19v2"/>
+          </svg>
+          <span class="label-text">บรรยากาศฝน</span>
+        </button>
+
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <div class="mobile-nav-panel" role="dialog" aria-label="เมนูนำทางบนมือถือ">
+      <div class="mobile-nav-header">
+        <span class="brand" style="font-size:1.1rem;">ประเพณีแห่นางแมว</span>
+        <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="ปิดเมนู">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#history">ประวัติความเป็นมา</a></li>
+        <li><a href="#ritual">พิธีกรรมและขั้นตอน</a></li>
+        <li><a href="#items">อุปกรณ์สำคัญ</a></li>
+        <li><a href="#gallery">แกลเลอรีรูปภาพ</a></li>
+        <li><a href="#chant">บทเพลงเซิ้งนางแมว</a></li>
+        <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img src="images/hero-procession.jpg" alt="ขบวนประเพณีแห่นางแมวของชาวอีสานท่ามกลางเมฆฝน" />
+      </div>
+      <div class="hero-scrim"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span aria-hidden="true">✦</span> มรดกภูมิปัญญาทางวัฒนธรรมพื้นบ้านไทย
+          </div>
+          <h1 class="hero-title">
+            ประเพณี<span>แห่นางแมว</span><br />เสียงเซิ้งขอฝนแห่งผืนดินอีสาน
+          </h1>
+          <p class="hero-desc">
+            พิธีกรรมโบราณที่ผูกพันความเชื่อ ธรรมชาติ และพลังสามัคคีของชุมชนเกษตรกรรมเข้าด้วยกัน
+            ผ่านขบวนแห่สีสันสดใส เสียงแคน กลองยาว และบทเพลงเซิ้งที่ขับขานเพื่ออัญเชิญสายฝนให้ชุ่มฉ่ำแผ่นดิน
+          </p>
+
+          <div class="hero-actions">
+            <a href="#history" class="btn btn-primary">
+              อ่านข้อมูลประเพณี
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#gallery" class="btn btn-outline-light">
+              ชมแกลเลอรีรูปภาพ
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-label">ภูมิภาคหลัก</div>
+              <div class="stat-value">ภาคอีสาน และบางพื้นที่ภาคกลาง</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">ช่วงเวลาจัดงาน</div>
+              <div class="stat-value">พฤษภาคม – มิถุนายน (ต้นฤดูฝน)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">จุดมุ่งหมาย</div>
+              <div class="stat-value">ขอฝนเพื่อทำนา & สร้างสามัคคี</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="woven-divider" aria-hidden="true"></div>
+
+    <!-- History Section (ประวัติความเป็นมา) -->
+    <section class="section section--paper" id="history">
+      <div class="container">
+        <div class="history-grid">
+          <div class="history-media reveal">
+            <div class="history-img-frame">
+              <img src="images/history-isan-sky.jpg" alt="หมู่บ้านอีสานและทุ่งนารอสายฝนยามพลบค่ำ" />
+            </div>
+            <div class="history-caption-card">
+              เมื่อเข้าสู่ฤดูทำนาแต่ฝนยังทิ้งช่วง ชาวบ้านจึงร่วมใจจัดขบวนแห่นางแมวเพื่อขอความเมตตาจากพญาแถนและธรรมชาติ
+            </div>
+          </div>
+
+          <div class="history-text reveal">
+            <span class="section-eyebrow">ประวัติและความหมาย</span>
+            <h2 class="section-title">ทำไมจึงต้องเป็น “นางแมว” ในพิธีขอฝน?</h2>
+            <p>
+              <strong>ประเพณีแห่นางแมว</strong> เป็นประเพณีเก่าแก่ของสังคมเกษตรกรรมในประเทศไทย
+              โดยเฉพาะภาคตะวันออกเฉียงเหนือ (อีสาน) ซึ่งอาศัยน้ำฝนในการทำนาเป็นหลัก
+              เมื่อใดที่เกิดความแห้งแล้ง ฝนไม่ตกต้องตามฤดูกาล ชาวบ้านจะร่วมกันประกอบพิธีขอฝนเพื่อเป็นขวัญและกำลังใจแก่ชุมชน
+            </p>
+            <p>
+              ตามคติความเชื่อพื้นบ้าน <strong>“แมว”</strong> เป็นสัตว์ที่เกลียดน้ำและไม่ชอบความเปียกชื้น
+              เมื่อแมวถูกสาดน้ำและส่งเสียงร้อง ชาวบ้านเชื่อกันว่าเสียงร้องของแมวจะดังไปถึงสวรรค์หรือพญาแถน
+              ทำให้เทวดารับรู้ว่าเบื้องล่างกำลังแห้งแล้ง จึงบันดาลให้ฝนตกลงมาดับร้อน
+            </p>
+
+            <div class="belief-highlights">
+              <div class="belief-item">
+                <div class="belief-icon" aria-hidden="true">🌧️</div>
+                <div>
+                  <h3>สื่อกลางระหว่างคนกับธรรมชาติ</h3>
+                  <p>สะท้อนความนอบน้อมของเกษตรกรที่พึ่งพาฤดูกาลและดินฟ้าอากาศในการเพาะปลูก</p>
+                </div>
+              </div>
+              <div class="belief-item">
+                <div class="belief-icon" aria-hidden="true">🤝</div>
+                <div>
+                  <h3>พลังความสามัคคีของหมู่บ้าน</h3>
+                  <p>เปิดโอกาสให้คนทุกวัยมาร่วมร้องรำทำเพลง ช่วยผ่อนคลายความเครียดยามประสบภัยแล้ง</p>
+                </div>
+              </div>
+              <div class="belief-item">
+                <div class="belief-icon" aria-hidden="true">🎭</div>
+                <div>
+                  <h3>ศิลปะการละเล่นพื้นบ้าน</h3>
+                  <p>ผสมผสานบทเพลงเซิ้ง ดนตรีอีสานอย่างแคนและกลองยาว เข้ากับความเชื่อท้องถิ่นอย่างกลมกลืน</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ritual Steps Section (พิธีกรรมและขั้นตอน) -->
+    <section class="section section--warm" id="ritual">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow section-eyebrow--indigo">พิธีกรรมและขั้นตอน</span>
+          <h2 class="section-title">ลำดับการประกอบพิธีแห่นางแมว</h2>
+          <p class="section-subtitle">
+            ตั้งแต่การเตรียมเครื่องสักการะและการตกแต่งคานหาม ไปจนถึงการเคลื่อนขบวนเซิ้งไปรอบหมู่บ้าน
+            ทุกขั้นตอนล้วนแฝงความประณีตและรอยยิ้มของชาวชุมชน
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-number">01</div>
+            <h3>ตระเตรียมเครื่องและสัญลักษณ์นางแมว</h3>
+            <p>
+              ชาวบ้านคัดเลือกเข่งหรือชะลอมไม้ไผ่สาน มาประดับด้วยดอกไม้สีสดเช่นดาวเรือง ใบตอง และผ้าขาวม้า
+              ปัจจุบันนิยมใช้ <strong>ตุ๊กตาแมว</strong> หรือแมวไม้แกะสลัก เพื่อสืบสานประเพณีอย่างอ่อนโยนต่อสัตว์
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">02</div>
+            <h3>จุดธูปเทียนบูชาสิ่งศักดิ์สิทธิ์</h3>
+            <p>
+              ผู้นำชุมชนหรือผู้เฒ่าผู้แก่กล่าวคำอธิษฐานต่อพระภูมิเจ้าที่และพญาแถน
+              ขอความอุดมสมบูรณ์และฝนฟ้าที่ตกต้องตามฤดูกาล เพื่อให้การทำนาปีนั้นได้ผลผลิตดี
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">03</div>
+            <h3>ตั้งขบวนแห่และขับร้องบทเซิ้ง</h3>
+            <p>
+              ขบวนนักดนตรีถือแคน กลองยาว ฉิ่ง และกรับ เดินนำหน้าพร้อมนางรำ
+              สลับกันหามคานนางแมวแวะเยี่ยมเยียนตามบ้านเรือนแต่ละหลังด้วยความสนุกสนาน
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-number">04</div>
+            <h3>ประพรมน้ำและมอบสินน้ำใจ</h3>
+            <p>
+              เจ้าของบ้านจะนำน้ำสะอาดผสมน้ำอบหรือดอกมะลิออกมาสาดประพรมขบวนแห่
+              เพื่อเป็นสิริมงคลแทนสายฝน และร่วมบริจาคข้าวสาร อาหารแห้ง หรือเงินทำบุญแก่ชุมชน
+            </p>
+          </article>
+        </div>
+
+        <div class="welfare-banner reveal">
+          <div class="welfare-icon" aria-hidden="true">💚</div>
+          <div>
+            <h3>การปรับเปลี่ยนอย่างสร้างสรรค์ในยุคปัจจุบัน</h3>
+            <p>
+              ด้วยความตระหนักด้านสวัสดิภาพสัตว์ ชุมชนทั่วไทยในปัจจุบันได้ปรับเปลี่ยนมาใช้
+              <strong>ตุ๊กตาแมว แมวผ้า หรือแมวไม้สาน</strong> แทนการใช้แมวจริง เพื่อป้องกันความตกใจและความเครียดของสัตว์
+              แต่ยังคงไว้ซึ่งเสน่ห์ของบทเพลงเซิ้ง เครื่องดนตรี และจิตวิญญาณแห่งความสามัคคีไว้ครบถ้วน
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ceremonial Items Section (อุปกรณ์สำคัญ) -->
+    <section class="section section--paper" id="items">
+      <div class="container">
+        <div class="items-layout">
+          <div class="items-photo reveal">
+            <img src="images/ritual-items.jpg" alt="อุปกรณ์ประกอบพิธีแห่นางแมว เข่งไม้ไผ่ ดอกดาวเรือง ขันน้ำ และตุ๊กตาแมว" />
+          </div>
+
+          <div class="reveal">
+            <span class="section-eyebrow">อุปกรณ์และองค์ประกอบ</span>
+            <h2 class="section-title">เครื่องประกอบพิธีที่มีความหมาย</h2>
+            <p class="section-subtitle" style="margin-bottom:1.75rem;">
+              สิ่งของแต่ละชิ้นในขบวนแห่สะท้อนภูมิปัญญางานจักสานและพืชพรรณท้องถิ่นที่หาได้ง่ายในชุมชนอีสาน
+            </p>
+
+            <div class="items-grid">
+              <div class="item-card">
+                <span class="item-tag">สัญลักษณ์หลัก</span>
+                <h3>เข่ง/ชะลอม และตุ๊กตาแมว</h3>
+                <p>ภาชนะไม้ไผ่สานโปร่งผูกติดกับคานหาม ประดับด้วยริบบิ้นและตุ๊กตาแมวแทนสัญลักษณ์ขอฝน</p>
+              </div>
+              <div class="item-card">
+                <span class="item-tag">เครื่องสักการะ</span>
+                <h3>ดอกดาวเรือง ธูป และเทียน</h3>
+                <p>พวงมาลัยดอกดาวเรืองสีเหลืองทอง ใบตอง ธูป และเทียนขี้ผึ้งสำหรับไหว้ขอพรสิ่งศักดิ์สิทธิ์</p>
+              </div>
+              <div class="item-card">
+                <span class="item-tag">สื่อแห่งสายฝน</span>
+                <h3>ขันน้ำและดอกมะลิ</h3>
+                <p>ขันเงินหรือขันทองเหลืองใส่น้ำสะอาดลอยดอกมะลิหอม ใช้ประพรมเพื่อแทนความชุ่มฉ่ำ</p>
+              </div>
+              <div class="item-card">
+                <span class="item-tag">จังหวะและท่วงทำนอง</span>
+                <h3>แคน กลองยาว และฉิ่ง</h3>
+                <p>เครื่องดนตรีพื้นบ้านอีสานที่สร้างความครึกครื้นปลุกพลังใจให้ทั้งผู้แห่และผู้ชมตลอดทาง</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section (แกลเลอรีรูปภาพ) -->
+    <section class="section section--warm" id="gallery">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow section-eyebrow--green">แกลเลอรีรูปภาพ</span>
+          <h2 class="section-title">ภาพบรรยากาศและเรื่องราวแห่งสายฝน</h2>
+          <p class="section-subtitle">
+            เลือกหมวดหมู่เพื่อชมภาพประกอบเรื่องราวประเพณีแห่นางแมว และคลิกที่ภาพเพื่อขยายดูรายละเอียดเต็มจอ
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="กรองรูปภาพตามหมวดหมู่">
+          <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด</button>
+          <button type="button" class="filter-btn" data-filter="procession">ขบวนแห่</button>
+          <button type="button" class="filter-btn" data-filter="ritual">พิธีกรรม</button>
+          <button type="button" class="filter-btn" data-filter="community">วิถีชุมชน</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <article class="gallery-card gallery-card--wide reveal" data-category="procession" data-title="ขบวนแห่นางแมวยามเมฆฝนตั้งเค้า" data-desc="ชาวบ้านในชุดผ้าครามและผ้าขาวม้าหลากสีร่วมใจกันหามเข่งนางแมวประดับดอกดาวเรืองไปตามคันนา เพื่ออัญเชิญสายฝนแรกแห่งฤดูกาล">
+            <img src="images/hero-procession.jpg" alt="ขบวนแห่นางแมวยามเมฆฝนตั้งเค้า" />
+            <div class="gallery-zoom-hint" aria-hidden="true">⤢</div>
+            <div class="gallery-overlay">
+              <span class="gallery-cat">ขบวนแห่</span>
+              <h3>ขบวนแห่นางแมวยามเมฆฝนตั้งเค้า</h3>
+              <p>พลังสามัคคีของชุมชนท่ามกลางท้องฟ้าก่อนพายุฝนแรก</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal" data-category="ritual" data-title="เครื่องสักการะและอุปกรณ์พิธี" data-desc="เข่งไม้ไผ่สาน พวงมาลัยดอกดาวเรือง ใบตอง เทียนขี้ผึ้ง ขันน้ำลอยดอกมะลิ และตุ๊กตาแมว จัดวางบนผืนผ้าฝ้ายย้อมคราม">
+            <img src="images/ritual-items.jpg" alt="เครื่องสักการะและอุปกรณ์พิธีแห่นางแมว" />
+            <div class="gallery-zoom-hint" aria-hidden="true">⤢</div>
+            <div class="gallery-overlay">
+              <span class="gallery-cat">พิธีกรรม</span>
+              <h3>เครื่องสักการะและอุปกรณ์พิธี</h3>
+              <p>ภูมิปัญญางานจักสานและดอกไม้ท้องถิ่นอีสาน</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal" data-category="procession" data-title="นักดนตรีและขบวนเซิ้งนางแมว" data-desc="เสียงแคน กลองยาว และฉิ่งบรรเลงประกอบการฟ้อนรำอย่างเบิกบานใจ สร้างรอยยิ้มและเสียงหัวเราะตลอดเส้นทางในหมู่บ้าน">
+            <img src="images/soeng-musicians.jpg" alt="นักดนตรีอีสานและขบวนเซิ้งนางแมว" />
+            <div class="gallery-zoom-hint" aria-hidden="true">⤢</div>
+            <div class="gallery-overlay">
+              <span class="gallery-cat">ขบวนแห่</span>
+              <h3>นักดนตรีและขบวนเซิ้ง</h3>
+              <p>เสียงแคนและกลองยาวปลุกความครึกครื้นทั่วหมู่บ้าน</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal" data-category="community" data-title="หมู่บ้านอีสานยามรอสายฝน" data-desc="บ้านไม้ใต้ถุนสูงและทุ่งนาที่แตกระแหงในฤดูแล้ง ชาวบ้านเฝ้ามองเมฆฝนสีครามเข้มที่ค่อย ๆ ก่อตัวเหนือทิวเขา">
+            <img src="images/history-isan-sky.jpg" alt="หมู่บ้านอีสานและทุ่งนารอสายฝน" />
+            <div class="gallery-zoom-hint" aria-hidden="true">⤢</div>
+            <div class="gallery-overlay">
+              <span class="gallery-cat">วิถีชุมชน</span>
+              <h3>หมู่บ้านอีสานยามรอสายฝน</h3>
+              <p>ความหวังแห่งฤดูทำนากับก้อนเมฆสีคราม</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal" data-category="community" data-title="สายฝนชุ่มฉ่ำเหนือทุ่งนาเขียวขจี" data-desc="หยาดฝนโปรยปรายลงบนต้นข้าวสีเขียวสดและเถียงนาไม้ สัญลักษณ์แห่งความอุดมสมบูรณ์และความสุขที่กลับคืนสู่ผืนดิน">
+            <img src="images/monsoon-paddies.jpg" alt="สายฝนตกเหนือทุ่งนาเขียวขจีในภาคอีสาน" />
+            <div class="gallery-zoom-hint" aria-hidden="true">⤢</div>
+            <div class="gallery-overlay">
+              <span class="gallery-cat">วิถีชุมชน</span>
+              <h3>สายฝนเหนือทุ่งนาเขียวขจี</h3>
+              <p>ผลลัพธ์แห่งความหวังและความอุดมสมบูรณ์</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soeng Chant Section (บทเพลงเซิ้งนางแมว) -->
+    <section class="section section--indigo" id="chant">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow section-eyebrow--gold">วรรณกรรมและดนตรีพื้นบ้าน</span>
+          <h2 class="section-title section-title--light">บทเพลงเซิ้งนางแมว</h2>
+          <p class="section-subtitle section-subtitle--light">
+            บทกลอนพื้นบ้านที่ขับร้องสลับกับเสียงกลองยาวและเสียงแคน เพื่อขอฝนและสร้างความรื่นเริงแก่ชุมชน
+          </p>
+        </div>
+
+        <div class="chant-grid">
+          <div class="chant-card reveal">
+            <div class="chant-card-header">
+              <h3>กลอนเซิ้งขอฝน (สำนวนดั้งเดิม)</h3>
+              <span style="font-size:0.85rem;color:rgba(255,252,247,0.68);">จังหวะสนุกสนาน</span>
+            </div>
+            <div class="lyrics-block">
+              นางแมวเอย ... <span class="lyric-highlight">ขอฟ้าขอฝน</span><br />
+              ขอน้ำมนต์ ... รดหัวแมวบ้าง<br />
+              แมวเอยแมวมา ... ขอฝนเทลงมา<br />
+              <span class="lyric-highlight">ต้นข้าวในนา ... จะได้งอกงาม</span><br />
+              ฝนเอยฝนตก ... หัวคางคกก็เปียก<br />
+              ชาวนาได้เรียก ... ทำนากันเอย<br />
+              <span class="lyric-highlight">เบิ่งแยงฟ้าฝน ... ให้คนทั้งบ้าน</span><br />
+              ได้อยู่สุขสำราญ ... กันทั่วหน้าเอยฯ
+            </div>
+            <div class="chant-note">
+              <strong>ความหมายและเสน่ห์:</strong> เนื้อร้องในแต่ละหมู่บ้านอาจปรับเปลี่ยนถ้อยคำให้เข้ากับท้องถิ่น
+              มักสอดแทรกมุกตลกขบขัน คำอวยพรเจ้าของบ้าน และความหวังให้ต้นข้าวเติบโตอุดมสมบูรณ์
+            </div>
+          </div>
+
+          <div class="rhythm-box reveal">
+            <div class="rhythm-photo">
+              <img src="images/soeng-musicians.jpg" alt="การบรรเลงแคนและกลองยาวในขบวนแห่นางแมว" />
+            </div>
+
+            <div>
+              <h3 style="font-family:var(--font-display);font-size:1.18rem;color:var(--marigold-400);margin-bottom:0.3rem;">
+                จำลองจังหวะกลองเซิ้ง 4 จังหวะ
+              </h3>
+              <p style="font-size:0.9rem;color:rgba(255,252,247,0.75);margin-bottom:1rem;">
+                กดปุ่มเพื่อฟังและดูจังหวะกลองยาวประกอบการเดินขบวนแห่นางแมว
+              </p>
+
+              <div class="beat-row" aria-live="polite">
+                <div class="beat-dot" data-beat="0">1<br /><small>ตุ้ม</small></div>
+                <div class="beat-dot" data-beat="1">2<br /><small>แช่ะ</small></div>
+                <div class="beat-dot" data-beat="2">3<br /><small>ตึง</small></div>
+                <div class="beat-dot" data-beat="3">4<br /><small>แช่ะ</small></div>
+              </div>
+            </div>
+
+            <div class="beat-controls">
+              <button type="button" class="rhythm-btn" id="rhythm-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>เปิดจังหวะกลองเซิ้ง</span>
+              </button>
+              <span class="rhythm-hint">ปรับเสียงสังเคราะห์เบา ๆ ในเบราว์เซอร์</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (คำถามที่พบบ่อย) -->
+    <section class="section section--paper" id="faq">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow">ความรู้เพิ่มเติม</span>
+          <h2 class="section-title">คำถามที่พบบ่อยเกี่ยวกับประเพณีแห่นางแมว</h2>
+          <p class="section-subtitle">
+            รวบรวมคำตอบสั้นกระชับเพื่อความเข้าใจที่ถูกต้องเกี่ยวกับประเพณีขอฝนพื้นบ้านไทย
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open reveal">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>ประเพณีแห่นางแมวจัดขึ้นในช่วงเดือนไหนของปี?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  โดยทั่วไปนิยมจัดขึ้นในช่วงต้นฤดูฝน ประมาณเดือนพฤษภาคมถึงมิถุนายน
+                  หรือเมื่อใดก็ตามที่เกิดภาวะฝนทิ้งช่วงและอากาศแห้งแล้งจนไม่สามารถเริ่มปักดำกล้าข้าวได้ตามกำหนด
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ปัจจุบันยังใช้แมวจริงในการแห่อยู่หรือไม่?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  ชุมชนส่วนใหญ่ในปัจจุบันเปลี่ยนมาใช้ <strong>ตุ๊กตาแมว แมวผ้า หรือแมวไม้แกะสลัก</strong> แทนแมวจริงแล้ว
+                  เพื่อเคารพสวัสดิภาพสัตว์และหลีกเลี่ยงการทำให้สัตว์เกิดความหวาดกลัวหรือบาดเจ็บ
+                  โดยยังคงความสนุกสนานและคุณค่าทางวัฒนธรรมไว้อย่างสมบูรณ์
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>ประเพณีแห่นางแมวมีจัดเฉพาะภาคอีสานเท่านั้นหรือไม่?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  แม้จะพบได้แพร่หลายและมีเอกลักษณ์โดดเด่นที่สุดในภาคตะวันออกเฉียงเหนือ (อีสาน)
+                  แต่หลายจังหวัดในภาคกลางและภาคเหนือก็มีการสืบสานพิธีขอฝนที่มีลักษณะใกล้เคียงกันเช่นเดียวกัน
+                  โดยอาจแตกต่างกันเล็กน้อยในด้านภาษาของบทเพลงเซิ้งและเครื่องดนตรี
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>คุณค่าที่สำคัญที่สุดของประเพณีนี้ในสังคมยุคใหม่คืออะไร?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>
+                  นอกจากเป็นการอนุรักษ์ศิลปะดนตรีพื้นบ้านและคติความเชื่อแล้ว ประเพณีแห่นางแมวยังทำหน้าที่เป็นกลไกสร้างความสามัคคี
+                  ลดความตึงเครียดของชุมชนยามเผชิญภัยธรรมชาติ และเป็นแหล่งเรียนรู้ให้คนรุ่นใหม่เข้าใจรากเหง้าทางวัฒนธรรมของไทย
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="woven-divider" aria-hidden="true"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/>
+                <path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>
+              </svg>
+            </span>
+            <span>ประเพณีแห่นางแมว</span>
+          </a>
+          <p class="footer-brand-desc">
+            สื่อการเรียนรู้ดิจิทัลเพื่อเผยแพร่และสืบสานมรดกวัฒนธรรมประเพณีขอฝนพื้นบ้านไทย
+            ถ่ายทอดเรื่องราวด้วยความเคารพต่อภูมิปัญญาท้องถิ่นและสวัสดิภาพสัตว์
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>เมนูนำทาง</h4>
+          <ul class="footer-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#history">ประวัติความเป็นมา</a></li>
+            <li><a href="#ritual">พิธีกรรมและขั้นตอน</a></li>
+            <li><a href="#items">อุปกรณ์สำคัญ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>สำรวจเพิ่มเติม</h4>
+          <ul class="footer-links">
+            <li><a href="#gallery">แกลเลอรีรูปภาพ</a></li>
+            <li><a href="#chant">บทเพลงเซิ้งนางแมว</a></li>
+            <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 เว็บไซต์ข้อมูลประเพณีแห่นางแมว · มรดกวัฒนธรรมไทย</span>
+        <span>ออกแบบเพื่อการเรียนรู้และการอนุรักษ์ภูมิปัญญาท้องถิ่น</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="แสดงรูปภาพขนาดใหญ่">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="ปิดหน้าต่างรูปภาพ">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="รูปก่อนหน้า">‹</button>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="รูปถัดไป">›</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption">
+        <div>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-desc"></p>
+        </div>
+        <span id="lightbox-counter" style="font-size:0.86rem;color:var(--marigold-400);font-weight:600;"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
