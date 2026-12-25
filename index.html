@@ -297,7 +297,7 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 .chips button[aria-pressed=true]{background:var(--ink);color:#0a0a0c;border-color:var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .gi{display:block;position:relative;margin:0;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#141418;cursor:zoom-in;text-align:left;aspect-ratio:4/3;animation:up .6s cubic-bezier(.2,.7,0,1) both}
-.gi img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s}
+.gi img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s}
 .gi:hover img,.gi:focus-visible img{transform:scale(1.05)}
 .gi .cap{position:absolute;left:0;right:0;bottom:0;padding:38px 14px 12px;background:linear-gradient(transparent,rgba(5,5,8,.92));color:#fff;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .gi:hover .cap,.gi:focus-visible .cap{opacity:1;transform:none}
@@ -498,9 +498,9 @@ const DATA = {
     { cat:'game',    image:'images/Roblox.png', title:{th:'ฉากเกม 3D',en:'3D game scene'}, detail:{th:'สร้างฉากด้วย Roblox Studio',en:'Built with Roblox Studio'} },
     { cat:'app',     image:'images/Lamum.png', title:{th:'ต้นแบบแอปใน Figma',en:'Figma prototype'}, detail:{th:'เชื่อมหน้าจอเป็น Prototype',en:'Linked screens prototype'} },
     { cat:'web',     image:'images/phpMyAdmin.png', title:{th:'การจัดการฐานข้อมูล',en:'Database management'}, detail:{th:'MySQL และ phpMyAdmin',en:'MySQL and phpMyAdmin'} },
-    { cat:'graphic', image:'images/som-oo-soda.jpg', title:{th:'ออกแบบฉลาก Som-Oo Soda',en:'Som-Oo Soda Label Design'}, detail:{th:'งานออกแบบบรรจุภัณฑ์เครื่องดื่มคราฟต์โซดารสส้มโอ',en:'Craft pomelo fizz bottle label and packaging design'} },
-    { cat:'graphic', image:'images/old-shophouses-poster.jpg', title:{th:'โปสเตอร์ Echoes of Old Shophouses',en:'Echoes of Old Shophouses Poster'}, detail:{th:'โปสเตอร์งานนิทรรศการเสียงและภาพถ่าย ย่านเจริญกรุง',en:'Sound & photo archive exhibition poster design'} },
-    { cat:'graphic', image:'images/unfinished-noodles-zine.jpg', title:{th:'ปก Zine Unfinished Noodles',en:'Unfinished Noodles Zine Cover'}, detail:{th:'งานออกแบบปกสิ่งพิมพ์สไตล์คอลลาจ Issue 03',en:'Collage-style editorial zine cover design, Issue 03'} },
+    { cat:'graphic', image:'images/som-oo-soda.webp', title:{th:'ออกแบบฉลาก Som-Oo Soda',en:'Som-Oo Soda Label Design'}, detail:{th:'งานออกแบบบรรจุภัณฑ์เครื่องดื่มคราฟต์โซดารสส้มโอ',en:'Craft pomelo fizz bottle label and packaging design'} },
+    { cat:'graphic', image:'images/old-shophouses-poster.webp', title:{th:'โปสเตอร์ Echoes of Old Shophouses',en:'Echoes of Old Shophouses Poster'}, detail:{th:'โปสเตอร์งานนิทรรศการเสียงและภาพถ่าย ย่านเจริญกรุง',en:'Sound & photo archive exhibition poster design'} },
+    { cat:'graphic', image:'images/unfinished-noodles-zine.webp', title:{th:'ปก Zine Unfinished Noodles',en:'Unfinished Noodles Zine Cover'}, detail:{th:'งานออกแบบปกสิ่งพิมพ์สไตล์คอลลาจ Issue 03',en:'Collage-style editorial zine cover design, Issue 03'} },
   ],
 
   /* ---------- กิจกรรม ---------- */
@@ -549,7 +549,7 @@ const txt=(v,what)=>val(v)?esc(val(v)):todo(what);
 const slot=(src,what,alt)=>src?`<div class="slot has"><img src="${esc(src)}" alt="${esc(alt||what)}" loading="lazy"></div>`
   :SHOW_PLACEHOLDERS?`<div class="slot">${todo(what)}</div>`:'';
 const link=(url,label)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`:'';
-// ซ่อนการ์ดที่ว่างทั้งใบ เมื่อปิด SHOW_PLACEHOLDERS
+
 const used=o=>SHOW_PLACEHOLDERS||Object.values(o).some(v=>val(v));
 
 const ICONS=[['#3d63ff','<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'],
@@ -649,7 +649,7 @@ $('#cp').onclick=async()=>{const b=$('#cp');
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('#lang').onclick=()=>{lang=lang==='th'?'en':'th';try{localStorage.setItem('portfolio.lang',lang)}catch(e){}render()};
 
-/* รูปโปรไฟล์ (ถ้าไม่มี profile.webp จะใช้รูป PNG เดิมแทน) */
+
 const hero=$('#heroImg');
 hero.onerror=()=>{hero.onerror=null;hero.src='0d5de944-0f45-45d4-9616-cac0ca5911d2.png'};
 hero.src=DATA.photo;
