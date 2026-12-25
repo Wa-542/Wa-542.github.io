@@ -275,6 +275,7 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 .tile:hover{transform:translateY(-4px);border-color:rgba(124,156,255,.4);background:rgba(124,156,255,.07)}
 .tile i{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#3d63ff}
 .tile i img,.tile i svg{width:30px;height:30px;object-fit:contain}
+.tile i img{width:34px;height:34px;display:block}.tile i .luau-mark{font-weight:900;font-size:15px;letter-spacing:-.06em;color:#00a6e8;background:#eaf8ff;border-radius:6px;padding:5px 4px;transform:rotate(-7deg)}
 /* ผลงาน สลับซ้ายขวา */
 .projects{grid-template-columns:1fr;gap:28px}
 .work{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3.5vw,44px);align-items:center;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px;transition:border-color .25s}
@@ -323,7 +324,7 @@ h2 em{font-style:normal;background:none;color:#6f7180;-webkit-text-fill-color:#6
 <div id="bar-scroll" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="logo" href="#home" id="logo" aria-label="Home">•</a>
+  <a class="logo" href="#home" id="logo" aria-label="Home">a</a>
   <nav class="pill" id="nav" aria-label="Sections"><a href="#home" data-i="n_home"></a><a href="#about" data-i="n_about"></a><a href="#skills" data-i="n_skills"></a><a href="#projects" data-i="n_projects"></a><a href="#gallery" data-i="n_gallery"></a><a href="#certificates" data-i="n_cert"></a></nav>
   <div class="tools">
     <button class="lang" id="lang" data-l="th" aria-label="Switch language"><span>TH</span><span>EN</span></button>
@@ -549,7 +550,7 @@ const txt=(v,what)=>val(v)?esc(val(v)):todo(what);
 const slot=(src,what,alt)=>src?`<div class="slot has"><img src="${esc(src)}" alt="${esc(alt||what)}" loading="lazy"></div>`
   :SHOW_PLACEHOLDERS?`<div class="slot">${todo(what)}</div>`:'';
 const link=(url,label)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`:'';
-
+// ซ่อนการ์ดที่ว่างทั้งใบ เมื่อปิด SHOW_PLACEHOLDERS
 const used=o=>SHOW_PLACEHOLDERS||Object.values(o).some(v=>val(v));
 
 const ICONS=[['#3d63ff','<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'],
@@ -608,9 +609,19 @@ function render(){
   $('#ftName').textContent=name;
 }
 
-/* ไอคอนทักษะ */
+/* ไอคอนทักษะ — คืนโลโก้เทคโนโลยีและโปรแกรมให้แสดงในแต่ละช่อง */
 const LINE={brush:'<path d="M14 4l6 6-9 9H5v-6zM12 6l6 6"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>'};
+const BRAND={
+  html:['html5','e34f26'], css:['css3','1572b6'], js:['javascript','f7df1e'],
+  php:['php','777bb4'], java:['openjdk','e76f00'], flutter:['flutter','02569b'],
+  mysql:['mysql','4479a1'], sqlserver:['microsoftsqlserver','cc2927'], sqlite:['sqlite','003b57'],
+  figma:['figma','f24e1e'], canva:['canva','00c4cc'],
+  word:['microsoftword','2b579a'], excel:['microsoftexcel','217346'], ppt:['microsoftpowerpoint','d24726'],
+  roblox:['roblox','000000']
+};
 function icon(k){
+  if(BRAND[k]){const [slug,color]=BRAND[k];return `<img src="https://cdn.simpleicons.org/${slug}/${color}" alt="${esc(k)} logo" loading="lazy" referrerpolicy="no-referrer">`;}
+  if(k==='luau')return `<span class="brand-word luau-mark" aria-label="Luau logo">Luau</span>`;
   if(k&&k.includes('.'))return `<img src="${esc(k)}" alt="">`;
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE[k]||LINE.cube}</svg>`}
 
@@ -649,7 +660,7 @@ $('#cp').onclick=async()=>{const b=$('#cp');
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('#lang').onclick=()=>{lang=lang==='th'?'en':'th';try{localStorage.setItem('portfolio.lang',lang)}catch(e){}render()};
 
-
+/* รูปโปรไฟล์ (ถ้าไม่มี profile.webp จะใช้รูป PNG เดิมแทน) */
 const hero=$('#heroImg');
 hero.onerror=()=>{hero.onerror=null;hero.src='0d5de944-0f45-45d4-9616-cac0ca5911d2.png'};
 hero.src=DATA.photo;
